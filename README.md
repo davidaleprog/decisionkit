@@ -16,7 +16,7 @@ The same model can then be consumed by simulation and policy layers.
 
 DecisionKit targets problems of the form:
 
-$$
+```math
 \begin{aligned}
 \min_{\mathbf{X}, \mathbf{U}} \quad &
 \mathbb{E}\left[
@@ -25,7 +25,7 @@ L_t(\mathbf{X}_t,\mathbf{U}_t,\mathbf{W}_{t+1})
 +
 K(\mathbf{X}_T)
 \right] \\
-	ext{s.t.} \quad &
+\text{s.t.} \quad &
 \mathbf{X}_{t+1}
 =
 f_t(\mathbf{X}_t,\mathbf{U}_t,\mathbf{W}_{t+1}) \\
@@ -33,7 +33,7 @@ f_t(\mathbf{X}_t,\mathbf{U}_t,\mathbf{W}_{t+1}) \\
 B_t(\mathbf{X}_t,\mathbf{U}_t,\mathbf{W}_{t+1})
 \le 0
 \end{aligned}
-$$
+```
 
 where:
 
