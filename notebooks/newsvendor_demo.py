@@ -12,7 +12,7 @@ from typing import Any
 import numpy as np
 
 from decisionkit.environment.environment import (
-    Actions,
+    Decisions,
     Environment,
     Reward,
     RewardFunction,
@@ -40,7 +40,7 @@ class NewsvendorTransition(TransitionFunction):
         self.cfg = cfg
         self.rng = np.random.default_rng(cfg.seed)
 
-    def compute_transition(self, states: States, action: Actions) -> States:
+    def compute_transition(self, states: States, action: Decisions) -> States:
         t = int(states["t"])
         inventory = int(states["inventory"])
         order_qty = int(action["order_qty"])
@@ -67,7 +67,7 @@ class NewsvendorReward(RewardFunction):
     def __init__(self, cfg: NewsvendorConfig):
         self.cfg = cfg
 
-    def compute_reward(self, states: States, action: Actions) -> Reward:
+    def compute_reward(self, states: States, action: Decisions) -> Reward:
         order_qty = int(action["order_qty"])
         sales = int(states["sales"])
         ending_inventory = int(states["inventory"])
@@ -101,7 +101,7 @@ class MultiStepNewsvendorEnv(Environment):
         }
         return self.states
 
-    def step(self, action: Actions):
+    def step(self, action: Decisions):
         next_states = self.transition(self.states, action)
         period_reward = self.reward(next_states, action)
         done = int(next_states["t"]) >= self.cfg.horizon
@@ -116,7 +116,7 @@ class MultiStepNewsvendorEnv(Environment):
         return next_states, period_reward, done, info
 
 
-def base_stock_action(state: States, base_stock_level: int) -> Actions:
+def base_stock_action(state: States, base_stock_level: int) -> Decisions:
     inventory = int(state["inventory"])
     order_qty = max(0, base_stock_level - inventory)
     return {"order_qty": order_qty}
